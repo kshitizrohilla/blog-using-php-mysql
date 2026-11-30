@@ -30,7 +30,19 @@ if(isset($_FILES['uploadimage']))
   
   $tempname = $_FILES['uploadimage']['tmp_name'];
   
-  move_uploaded_file($tempname, "images/" . $GLOBALS['filename']);
+  $allowed_extensions = array("jpg", "jpeg", "png", "gif", "webp");
+  
+  $file_extension = strtolower(pathinfo($GLOBALS['filename'], PATHINFO_EXTENSION));
+  
+  if(in_array($file_extension, $allowed_extensions))
+  {
+    move_uploaded_file($tempname, "images/" . $GLOBALS['filename']);
+  }
+  
+  else
+  {
+    $GLOBALS['filename'] = "NONE";
+  }
 }
 
 $sql = "insert into blog_table (topic_title, topic_date, image_filename, topic_para) values ('" . $blogTitle . "', '" . $blogDate . "', '" . $filename . "', '" . $blogPara . "');";
